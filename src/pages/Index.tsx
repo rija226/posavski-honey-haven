@@ -1,6 +1,7 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { TreePine, Leaf, Award, MapPin, Star, ChevronRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { TreePine, Leaf, Award, MapPin, Star, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-home.jpg";
 import heroAbout from "@/assets/hero-about.jpg";
@@ -40,7 +41,7 @@ const HeroSection = () => (
         <Button asChild size="lg" className="bg-primary hover:bg-honey-dark text-primary-foreground font-semibold px-8">
           <Link to="/proizvodi">Naši proizvodi</Link>
         </Button>
-        <Button asChild variant="outline" size="lg" className="border-white text-white hover:bg-white/10 font-semibold px-8">
+        <Button asChild variant="outline" size="lg" className="border-2 border-white text-white bg-white/10 hover:bg-white/20 font-semibold px-8">
           <Link to="/o-nama">Saznaj više</Link>
         </Button>
       </motion.div>
@@ -155,23 +156,68 @@ const FeaturedProducts = () => (
 /* ─── GALLERY ─── */
 const galleryImages = [heroImage, heroAbout, heroProducts, heroImage, heroAbout, heroProducts, heroImage, heroAbout];
 
-const Gallery = () => (
-  <section className="py-20 md:py-28 bg-cream">
-    <div className="container mx-auto px-4">
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-14">
-        <motion.span variants={fadeInUp} className="text-primary font-semibold text-sm uppercase tracking-widest">Galerija</motion.span>
-        <motion.h2 variants={fadeInUp} className="font-heading text-3xl md:text-4xl font-bold mt-2">Iz naših pčelinjaka</motion.h2>
-      </motion.div>
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {galleryImages.map((img, i) => (
-          <motion.div key={i} variants={fadeInUp} className="overflow-hidden rounded-lg aspect-square">
-            <img src={img} alt={`Galerija ${i + 1}`} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy" />
+const Gallery = () => {
+  const [lightbox, setLightbox] = useState<number | null>(null);
+
+  return (
+    <section className="py-20 md:py-28 bg-cream">
+      <div className="container mx-auto px-4">
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-14">
+          <motion.span variants={fadeInUp} className="text-primary font-semibold text-sm uppercase tracking-widest">Galerija</motion.span>
+          <motion.h2 variants={fadeInUp} className="font-heading text-3xl md:text-4xl font-bold mt-2">Iz naših pčelinjaka</motion.h2>
+        </motion.div>
+        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {galleryImages.map((img, i) => (
+            <motion.div key={i} variants={fadeInUp} className="overflow-hidden rounded-lg aspect-square cursor-pointer" onClick={() => setLightbox(i)}>
+              <img src={img} alt={`Galerija ${i + 1}`} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" loading="lazy" />
+            </motion.div>
+          ))}
+        </motion.div>
+      </div>
+
+      {/* Lightbox */}
+      <AnimatePresence>
+        {lightbox !== null && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
+            onClick={() => setLightbox(null)}
+          >
+            <button
+              onClick={() => setLightbox(null)}
+              className="absolute top-4 right-4 text-white/80 hover:text-white z-50"
+              aria-label="Zatvori"
+            >
+              <X size={32} />
+            </button>
+            <button
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-4xl font-light px-3 py-2"
+              onClick={(e) => { e.stopPropagation(); setLightbox((prev) => (prev! > 0 ? prev! - 1 : galleryImages.length - 1)); }}
+              aria-label="Prethodna"
+            >
+              ‹
+            </button>
+            <img
+              src={galleryImages[lightbox]}
+              alt={`Galerija ${lightbox + 1}`}
+              className="max-h-[85vh] max-w-[90vw] object-contain rounded-lg"
+              onClick={(e) => e.stopPropagation()}
+            />
+            <button
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-4xl font-light px-3 py-2"
+              onClick={(e) => { e.stopPropagation(); setLightbox((prev) => (prev! < galleryImages.length - 1 ? prev! + 1 : 0)); }}
+              aria-label="Sljedeća"
+            >
+              ›
+            </button>
           </motion.div>
-        ))}
-      </motion.div>
-    </div>
-  </section>
-);
+        )}
+      </AnimatePresence>
+    </section>
+  );
+};
 
 /* ─── STATS BAR ─── */
 const stats = [
