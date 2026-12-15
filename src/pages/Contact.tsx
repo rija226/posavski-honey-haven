@@ -2,8 +2,7 @@ import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { KontaktForma } from "@/components/kosnica/KontaktForma";
-import HeroBanner from "@/components/HeroBanner";
-import heroAbout from "@/assets/hero-about.jpg";
+import Baner from "@/components/kosnica/Baner";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 30 },
@@ -14,7 +13,7 @@ const stagger = { visible: { transition: { staggerChildren: 0.15 } } };
 const Contact = () => {
   return (
     <>
-      <HeroBanner title="Kontakt" subtitle="Javite nam se — tu smo za vas" backgroundImage={heroAbout} />
+      <Baner naslov="Kontakt" tekst="Javite nam se — tu smo za vas" motiv="pismo" />
 
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-4">

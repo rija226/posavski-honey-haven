@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { CalendarDays } from "lucide-react";
-import HeroBanner from "@/components/HeroBanner";
+import Baner from "@/components/kosnica/Baner";
 import heroAbout from "@/assets/hero-about.jpg";
 import heroHome from "@/assets/hero-home.jpg";
 import heroProducts from "@/assets/hero-products.jpg";
@@ -66,7 +66,7 @@ export const blogPosts = [
 const Blog = () => {
   return (
     <>
-      <HeroBanner title="Blog" subtitle="Edukativni sadržaji o pčelarstvu, medu i prirodi" backgroundImage={heroAbout} />
+      <Baner naslov="Blog" tekst="Edukativni sadržaji o pčelarstvu, medu i prirodi" motiv="sace" />
 
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-4">

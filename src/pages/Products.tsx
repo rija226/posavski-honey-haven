@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import HeroBanner from "@/components/HeroBanner";
+import Baner from "@/components/kosnica/Baner";
 import heroProducts from "@/assets/hero-products.jpg";
 
 const fadeInUp = {
@@ -50,7 +50,7 @@ const allProducts = [
 const Products = () => {
   return (
     <>
-      <HeroBanner title="Proizvodi" subtitle="Čist, prirodan, sa ljubavlju proizveden" backgroundImage={heroProducts} />
+      <Baner naslov="Proizvodi" tekst="Čist, prirodan, sa ljubavlju proizveden" motiv="tegle" />
 
       <section className="py-20 md:py-28">
         <div className="container mx-auto px-4">

@@ -1,0 +1,14 @@
+/* Hero na početnoj: .pm-baner iz zaglavlje.css, ali preko cijelog ekrana */
+/* z-index: traka s koracima iz .kosnica inače viri preko dna */
+.pm-baner.hero{--scena:clamp(260px,24vw,46vh);z-index:3;display:flex;align-items:center;min-height:100vh;min-height:100svh;padding-top:110px;padding-bottom:calc(var(--scena)*.6)}
+.pm-baner.hero>div{width:100%}
+.pm-baner.hero h1{max-width:16ch}
+.pm-baner.hero .pm-scena{height:var(--scena)}
+.pm-baner.hero>div>*{animation:pm-digni .6s both cubic-bezier(.2,.7,.3,1)}
+.pm-baner.hero>div>:nth-child(2){animation-delay:.12s}
+.pm-baner.hero>div>:nth-child(3){animation-delay:.24s}
+.pm-dugmad{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+/* ispod je košnica na zlatnoj podlozi, pa prednja trava nije bijela nego zlatna */
+.pm-baner.hero #pm-baner-t2 path,.pm-baner.hero .pm-scena>path:last-child{fill:var(--pm-honey)}
+@media (max-width:860px){.pm-baner.hero{--scena:clamp(200px,32vh,280px);padding-top:96px;padding-bottom:calc(var(--scena)*.9)}}
+@media (prefers-reduced-motion:reduce){.pm-baner.hero>div>*{animation:none}}

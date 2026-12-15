@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import HeroBanner from "@/components/HeroBanner";
+import Baner from "@/components/kosnica/Baner";
 import heroAbout from "@/assets/hero-about.jpg";
 
 const fadeInUp = {
@@ -29,7 +29,7 @@ const values = [
 const About = () => {
   return (
     <>
-      <HeroBanner title="O nama" subtitle="Upoznajte porodicu iza Posavskog Meda" backgroundImage={heroAbout} />
+      <Baner naslov="O nama" tekst="Upoznajte porodicu iza Posavskog Meda" motiv="kosnice" />
 
       {/* Family Story */}
       <section className="py-20 md:py-28 overflow-x-clip">
