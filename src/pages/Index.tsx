@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { TreePine, Leaf, Award, MapPin, ChevronRight, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
 import Baner from "@/components/kosnica/Baner";
 import Kosnica from "@/components/kosnica/Kosnica";
 import PcelaVodic from "@/components/kosnica/PcelaVodic";
 import KontaktSekcija from "@/components/kosnica/KontaktForma";
+import { ONama, ZastoMi, NasiProizvodi } from "@/components/kosnica/Sekcije";
 import heroImage from "@/assets/hero-home.jpg";
 import heroAbout from "@/assets/hero-about.jpg";
 import heroProducts from "@/assets/hero-products.jpg";
@@ -33,110 +33,6 @@ const HeroSection = () => (
       <Link to="/o-nama" className="pm-sipi svijetlo" data-pcela-start>Saznaj više</Link>
     </div>
   </Baner>
-);
-
-/* ─── ABOUT PREVIEW ─── */
-const AboutPreview = () => (
-  <section className="py-20 md:py-28 overflow-x-clip">
-    <div className="container mx-auto px-4">
-      <div className="grid md:grid-cols-2 gap-12 items-center">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-          <motion.span variants={fadeInUp} className="text-primary font-semibold text-sm uppercase tracking-widest">O nama</motion.span>
-          <motion.h2 variants={fadeInUp} className="font-heading text-3xl md:text-4xl font-bold mt-2 mb-6">
-            Naša porodična priča
-          </motion.h2>
-          <motion.p variants={fadeInUp} className="text-muted-foreground leading-relaxed mb-4">
-            Pčelarstvo u našoj porodici traje već skoro 15 godina. Ono što je počelo kao hobi i ljubav prema pčelama, preraslo je u porodičnu tradiciju koja se njeguje iz generacije u generaciju.
-          </motion.p>
-          <motion.p variants={fadeInUp} className="text-muted-foreground leading-relaxed mb-8">
-            Naši pčelinjaci se nalaze u srcu Posavine, okruženi netaknutom prirodom i bogatom florom koja daje medu poseban karakter i kvalitet.
-          </motion.p>
-          <motion.div variants={fadeInUp}>
-            <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground">
-              <Link to="/o-nama">Naša priča <ChevronRight size={16} className="ml-1" /></Link>
-            </Button>
-          </motion.div>
-        </motion.div>
-        <motion.div
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="relative"
-        >
-          <img src={heroAbout} alt="Pčelinjaci u Posavini" className="rounded-lg shadow-xl w-full object-cover aspect-[4/3]" loading="lazy" />
-        </motion.div>
-      </div>
-    </div>
-  </section>
-);
-
-/* ─── WHY CHOOSE US ─── */
-const whyCards = [
-  { icon: TreePine, title: "Porodična tradicija", desc: "Skoro 15 godina pčelarske tradicije u porodici." },
-  { icon: Leaf, title: "Prirodna proizvodnja", desc: "Bez aditiva, pesticida i umjetnih dodataka." },
-  { icon: Award, title: "Vrhunski kvalitet", desc: "Svaki proizvod prolazi stroge kontrole kvaliteta." },
-  { icon: MapPin, title: "Posavski terroir", desc: "Bogata flora Posavine daje medu jedinstveni okus." },
-];
-
-const WhyChooseUs = () => (
-  <section className="py-20 md:py-28 bg-cream">
-    <div className="container mx-auto px-4">
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-14">
-        <motion.span variants={fadeInUp} className="text-primary font-semibold text-sm uppercase tracking-widest">Zašto mi</motion.span>
-        <motion.h2 variants={fadeInUp} className="font-heading text-3xl md:text-4xl font-bold mt-2">
-          Zašto izabrati Posavski Med?
-        </motion.h2>
-      </motion.div>
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-        {whyCards.map((card) => (
-          <motion.div key={card.title} variants={fadeInUp} className="bg-background rounded-xl p-8 text-center shadow-sm hover:shadow-md transition-shadow">
-            <div className="w-14 h-14 mx-auto mb-5 rounded-full bg-honey-light flex items-center justify-center">
-              <card.icon size={26} className="text-primary" />
-            </div>
-            <h3 className="font-heading text-lg font-semibold mb-2">{card.title}</h3>
-            <p className="text-sm text-muted-foreground">{card.desc}</p>
-          </motion.div>
-        ))}
-      </motion.div>
-    </div>
-  </section>
-);
-
-/* ─── FEATURED PRODUCTS ─── */
-const products = [
-  { name: "Livadski med", desc: "Bogat i aromatičan med sa posavskih livada, pun vitamina i minerala.", image: heroProducts },
-  { name: "Bagremov med", desc: "Svijetli, blagi med od bagrema — idealan za svakodnevnu upotrebu.", image: heroProducts },
-  { name: "Propolis", desc: "Prirodni antibiotik — propolis za jačanje imuniteta i zaštitu organizma.", image: heroProducts },
-];
-
-const FeaturedProducts = () => (
-  <section className="py-20 md:py-28">
-    <div className="container mx-auto px-4">
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-14">
-        <motion.span variants={fadeInUp} className="text-primary font-semibold text-sm uppercase tracking-widest">Proizvodi</motion.span>
-        <motion.h2 variants={fadeInUp} className="font-heading text-3xl md:text-4xl font-bold mt-2">Naši proizvodi</motion.h2>
-      </motion.div>
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {products.map((p) => (
-          <motion.div key={p.name} variants={fadeInUp} className="bg-background rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow group">
-            <div className="overflow-hidden aspect-[4/3]">
-              <img src={p.image} alt={p.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-            </div>
-            <div className="p-6">
-              <h3 className="font-heading text-xl font-semibold mb-2">{p.name}</h3>
-              <p className="text-sm text-muted-foreground">{p.desc}</p>
-            </div>
-          </motion.div>
-        ))}
-      </motion.div>
-      <div className="text-center mt-12">
-        <Button asChild size="lg" className="bg-primary hover:bg-honey-dark text-primary-foreground font-semibold px-8">
-          <Link to="/proizvodi">Svi proizvodi</Link>
-        </Button>
-      </div>
-    </div>
-  </section>
 );
 
 /* ─── GALLERY ─── */
@@ -211,9 +107,9 @@ const Index = () => {
     <>
       <HeroSection />
       <Kosnica />
-      <AboutPreview />
-      <WhyChooseUs />
-      <FeaturedProducts />
+      <ONama />
+      <ZastoMi />
+      <NasiProizvodi />
       <Gallery />
       <KontaktSekcija />
       <PcelaVodic />
