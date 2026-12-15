@@ -1,9 +1,7 @@
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
+import { KontaktForma } from "@/components/kosnica/KontaktForma";
 import HeroBanner from "@/components/HeroBanner";
 import heroAbout from "@/assets/hero-about.jpg";
 
@@ -24,29 +22,7 @@ const Contact = () => {
             {/* Form */}
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
               <motion.h2 variants={fadeInUp} className="font-heading text-2xl md:text-3xl font-bold mb-6">Pošaljite nam poruku</motion.h2>
-              <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
-                <motion.div variants={fadeInUp}>
-                  <Label htmlFor="name">Ime i prezime</Label>
-                  <Input id="name" placeholder="Vaše ime" className="mt-1.5" />
-                </motion.div>
-                <motion.div variants={fadeInUp}>
-                  <Label htmlFor="email">Email</Label>
-                  <Input id="email" type="email" placeholder="vas@email.com" className="mt-1.5" />
-                </motion.div>
-                <motion.div variants={fadeInUp}>
-                  <Label htmlFor="phone">Telefon</Label>
-                  <Input id="phone" type="tel" placeholder="+387 ..." className="mt-1.5" />
-                </motion.div>
-                <motion.div variants={fadeInUp}>
-                  <Label htmlFor="message">Poruka</Label>
-                  <Textarea id="message" placeholder="Vaša poruka..." rows={5} className="mt-1.5" />
-                </motion.div>
-                <motion.div variants={fadeInUp}>
-                  <Button type="submit" size="lg" className="bg-primary hover:bg-honey-dark text-primary-foreground font-semibold px-8 w-full sm:w-auto">
-                    Pošalji poruku
-                  </Button>
-                </motion.div>
-              </form>
+              <KontaktForma />
             </motion.div>
 
             {/* Info + Map */}

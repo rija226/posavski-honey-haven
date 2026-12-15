@@ -1,5 +1,5 @@
 import Header from "./Header";
-import Footer from "./Footer";
+import Footer from "./kosnica/Footer";
 
 interface LayoutProps {
   children: React.ReactNode;
