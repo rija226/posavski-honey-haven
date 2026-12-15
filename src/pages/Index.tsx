@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { TreePine, Leaf, Award, MapPin, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Baner from "@/components/kosnica/Baner";
 import Kosnica from "@/components/kosnica/Kosnica";
 import PcelaVodic from "@/components/kosnica/PcelaVodic";
 import KontaktSekcija from "@/components/kosnica/KontaktForma";
@@ -21,35 +22,17 @@ const stagger = {
 
 /* ─── HERO ─── */
 const HeroSection = () => (
-  <section className="relative min-h-screen flex items-center justify-center">
-    <div
-      className="absolute inset-0 bg-cover bg-center"
-      style={{ backgroundImage: `url(${heroImage})` }}
-    >
-      <div className="absolute inset-0 bg-charcoal/50" />
+  <Baner
+    vrsta="hero"
+    motiv="kosnice"
+    naslov={"Prirodni\u00a0med iz\u00a0srca Posavine"}
+    tekst="Porodična pčelarska tradicija — sa ljubavlju proizvodimo med vrhunskog kvaliteta već skoro 15 godina."
+  >
+    <div className="pm-dugmad">
+      <Link to="/proizvodi" className="pm-sipi">Naši proizvodi</Link>
+      <Link to="/o-nama" className="pm-sipi svijetlo" data-pcela-start>Saznaj više</Link>
     </div>
-    <motion.div
-      initial="hidden"
-      animate="visible"
-      variants={stagger}
-      className="relative z-10 text-center text-white px-4 max-w-3xl"
-    >
-      <motion.h1 variants={fadeInUp} className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-        Prirodni med iz srca Posavine
-      </motion.h1>
-      <motion.p variants={fadeInUp} className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto">
-        Porodična pčelarska tradicija — sa ljubavlju proizvodimo med vrhunskog kvaliteta već skoro 15 godina.
-      </motion.p>
-      <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4 justify-center">
-        <Button asChild size="lg" className="bg-primary hover:bg-honey-dark text-primary-foreground font-semibold px-8">
-          <Link to="/proizvodi">Naši proizvodi</Link>
-        </Button>
-        <Button asChild variant="outline" size="lg" className="border-2 border-white text-white bg-white/10 hover:bg-white/20 font-semibold px-8">
-          <Link to="/o-nama" data-pcela-start>Saznaj više</Link>
-        </Button>
-      </motion.div>
-    </motion.div>
-  </section>
+  </Baner>
 );
 
 /* ─── ABOUT PREVIEW ─── */
