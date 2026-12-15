@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { TreePine, Leaf, Award, MapPin, Star, ChevronRight, X } from "lucide-react";
+import { TreePine, Leaf, Award, MapPin, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import Kosnica from "@/components/kosnica/Kosnica";
+import PcelaVodic from "@/components/kosnica/PcelaVodic";
+import KontaktSekcija from "@/components/kosnica/KontaktForma";
 import heroImage from "@/assets/hero-home.jpg";
 import heroAbout from "@/assets/hero-about.jpg";
 import heroProducts from "@/assets/hero-products.jpg";
@@ -42,7 +45,7 @@ const HeroSection = () => (
           <Link to="/proizvodi">Naši proizvodi</Link>
         </Button>
         <Button asChild variant="outline" size="lg" className="border-2 border-white text-white bg-white/10 hover:bg-white/20 font-semibold px-8">
-          <Link to="/o-nama">Saznaj više</Link>
+          <Link to="/o-nama" data-pcela-start>Saznaj više</Link>
         </Button>
       </motion.div>
     </motion.div>
@@ -51,7 +54,7 @@ const HeroSection = () => (
 
 /* ─── ABOUT PREVIEW ─── */
 const AboutPreview = () => (
-  <section className="py-20 md:py-28">
+  <section className="py-20 md:py-28 overflow-x-clip">
     <div className="container mx-auto px-4">
       <div className="grid md:grid-cols-2 gap-12 items-center">
         <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
@@ -219,128 +222,18 @@ const Gallery = () => {
   );
 };
 
-/* ─── STATS BAR ─── */
-const stats = [
-  { value: "[X]", label: "Košnica" },
-  { value: "15", label: "Godina tradicije" },
-  { value: "[X]", label: "Zadovoljnih kupaca" },
-  { value: "[X]kg", label: "Meda godišnje" },
-];
-
-const StatsBar = () => (
-  <section className="bg-primary py-14">
-    <div className="container mx-auto px-4">
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center text-primary-foreground">
-        {stats.map((s) => (
-          <div key={s.label}>
-            <div className="font-heading text-3xl md:text-4xl font-bold mb-1">{s.value}</div>
-            <div className="text-sm text-primary-foreground/80">{s.label}</div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-);
-
-/* ─── TESTIMONIALS ─── */
-const testimonials = [
-  { name: "Marko P.", location: "Brod", quote: "Najbolji med koji sam ikad probao. Osjeti se razlika u kvalitetu!", initials: "MP", rating: 5 },
-  { name: "Ana S.", location: "Sarajevo", quote: "Naručujem već godinama. Med je uvijek svjež i prirodnog ukusa.", initials: "AS", rating: 5 },
-  { name: "Ivan K.", location: "Doboj", quote: "Propolis mi je pomogao za imunitet. Preporučujem svima!", initials: "IK", rating: 5 },
-];
-
-const Testimonials = () => (
-  <section className="py-20 md:py-28">
-    <div className="container mx-auto px-4">
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-14">
-        <motion.span variants={fadeInUp} className="text-primary font-semibold text-sm uppercase tracking-widest">Iskustva</motion.span>
-        <motion.h2 variants={fadeInUp} className="font-heading text-3xl md:text-4xl font-bold mt-2">Šta kažu naši kupci</motion.h2>
-      </motion.div>
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {testimonials.map((t) => (
-          <motion.div key={t.name} variants={fadeInUp} className="bg-background border border-border rounded-xl p-8">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-12 h-12 rounded-full bg-honey-light flex items-center justify-center font-heading font-bold text-primary">
-                {t.initials}
-              </div>
-              <div>
-                <div className="font-semibold">{t.name}</div>
-                <div className="text-xs text-muted-foreground">{t.location}</div>
-              </div>
-            </div>
-            <div className="flex gap-1 mb-3">
-              {Array.from({ length: t.rating }).map((_, i) => (
-                <Star key={i} size={16} className="fill-primary text-primary" />
-              ))}
-            </div>
-            <p className="text-sm text-muted-foreground italic">"{t.quote}"</p>
-          </motion.div>
-        ))}
-      </motion.div>
-    </div>
-  </section>
-);
-
-/* ─── AWARDS ─── */
-const awards = [
-  { title: "Certifikat kvaliteta", year: "2020", desc: "Potvrda vrhunskog kvaliteta našeg meda." },
-  { title: "Regionalna nagrada", year: "2022", desc: "Priznanje za doprinos pčelarstvu u Posavini." },
-  { title: "Eko proizvod", year: "2023", desc: "Certifikat za ekološku proizvodnju meda." },
-];
-
-const Awards = () => (
-  <section className="py-20 md:py-28 bg-cream">
-    <div className="container mx-auto px-4">
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-14">
-        <motion.span variants={fadeInUp} className="text-primary font-semibold text-sm uppercase tracking-widest">Priznanja</motion.span>
-        <motion.h2 variants={fadeInUp} className="font-heading text-3xl md:text-4xl font-bold mt-2">Nagrade i certifikati</motion.h2>
-      </motion.div>
-      <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {awards.map((a) => (
-          <motion.div key={a.title} variants={fadeInUp} className="bg-background rounded-xl p-8 text-center shadow-sm">
-            <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-primary flex items-center justify-center">
-              <Award size={28} className="text-primary-foreground" />
-            </div>
-            <span className="inline-block px-3 py-1 bg-honey-light text-primary rounded-full text-xs font-semibold mb-3">{a.year}</span>
-            <h3 className="font-heading text-lg font-semibold mb-2">{a.title}</h3>
-            <p className="text-sm text-muted-foreground">{a.desc}</p>
-          </motion.div>
-        ))}
-      </motion.div>
-    </div>
-  </section>
-);
-
-/* ─── CTA BAND ─── */
-const CTABand = () => (
-  <section className="bg-primary py-16">
-    <div className="container mx-auto px-4 text-center">
-      <h2 className="font-heading text-2xl md:text-3xl font-bold text-primary-foreground mb-4">
-        Posjetite nas ili naručite
-      </h2>
-      <p className="text-primary-foreground/80 mb-8 max-w-xl mx-auto">
-        Želite probati naš med? Kontaktirajte nas direktno ili nas posjetite u Brodu.
-      </p>
-      <Button asChild size="lg" className="bg-charcoal hover:bg-charcoal-light text-white font-semibold px-8">
-        <Link to="/kontakt">Kontaktirajte nas</Link>
-      </Button>
-    </div>
-  </section>
-);
-
 /* ─── HOME PAGE ─── */
 const Index = () => {
   return (
     <>
       <HeroSection />
+      <Kosnica />
       <AboutPreview />
       <WhyChooseUs />
       <FeaturedProducts />
       <Gallery />
-      <StatsBar />
-      <Testimonials />
-      <Awards />
-      <CTABand />
+      <KontaktSekcija />
+      <PcelaVodic />
     </>
   );
 };
