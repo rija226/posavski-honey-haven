@@ -1,4 +1,4 @@
-import Header from "./Header";
+import Header from "./kosnica/Header";
 import Footer from "./kosnica/Footer";
 
 interface LayoutProps {
