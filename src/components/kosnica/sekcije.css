@@ -1,0 +1,129 @@
+/* Sekcije na početnoj: O nama, Zašto mi, Naši proizvodi. Sve klase počinju s ps-. */
+.ps{--ink:#2c2621;--honey:#d7a042;--med:#f0b53b;--serif:"Playfair Display",Georgia,serif;position:relative;padding:clamp(72px,8vw,124px) max(5%,16px,50% - 685px);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif}
+.ps h2{font:700 clamp(34px,4.4vw,60px)/1.06 var(--serif);margin:0;text-wrap:balance}
+.ps h3{font:700 24px/1.15 var(--serif);margin:0}
+.ps p{margin:0}
+
+/* ---------- O nama: slike u ćelijama saća ---------- */
+.ps-onama{background:#fff;overflow:hidden;overflow:clip}
+.ps-onama-red{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(32px,6vw,104px);align-items:center}
+.ps-onama p{max-width:54ch;font-size:18px}
+.ps-onama h2+p{margin-top:24px}.ps-onama p+p{margin-top:16px}.ps-onama .pm-sipi{margin-top:30px}
+.ps-sace{position:relative;width:100%;max-width:620px;margin:0 auto;aspect-ratio:100/104}
+.ps-sace .celija,.ps-sace i{position:absolute;aspect-ratio:.866;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);transition:transform .45s cubic-bezier(.2,.8,.3,1)}
+.ps-sace .celija>span{position:absolute;inset:0;background-repeat:no-repeat;transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+.ps-sace .celija:hover{transform:scale(1.04)}.ps-sace .celija:hover>span{transform:scale(1.09)}
+.ps-sace .velika{left:0;top:16.2%;width:60%}
+.ps-sace .pcela{left:43.5%;top:0;width:26%}
+.ps-sace .godine{left:62%;top:30%;width:34%;background:linear-gradient(160deg,#f6cb62,#e3a12c);display:grid;place-items:center;text-align:center}
+.ps-sace .med{left:44.5%;top:69.5%;width:26%}
+.ps-sace .godine p{font-weight:700;font-size:clamp(15px,1.5vw,19px);line-height:1.15}
+.ps-sace .godine b{display:block;font:700 clamp(54px,6.6vw,92px)/.95 var(--serif);font-variant-numeric:lining-nums}
+.ps-sace i{width:15%;background:#ecdcb4}
+.ps-sace i.rub::after{content:"";position:absolute;inset:3px;background:#fff;clip-path:inherit}
+.ps-sace .a{left:72.6%;top:12.8%}.ps-sace .b{left:73.6%;top:73.2%}.ps-sace .c{left:2%;top:4%;width:11%}
+.ps-sace .d{left:89.4%;top:17%;width:9%;background:var(--med)}.ps-sace .e{left:90%;top:75%;width:8%;background:var(--honey)}
+.ps-pcelica{display:block;overflow:visible}
+.ps-pcelica .ps-krila{transform-box:fill-box;transform-origin:100% 100%;animation:ps-krilo .13s linear infinite alternate}
+.ps-sace .seta{position:absolute;width:11%;left:55%;top:24.5%;animation:ps-lebdi 4s ease-in-out infinite}
+
+/* ---------- Zašto mi: četiri košnice na livadi ---------- */
+.ps-zasto{background:radial-gradient(ellipse at 50% 74%,#4f93d6 0,#2a6bb8 42%,#1c5193 100%);overflow:hidden;overflow:clip;padding-bottom:clamp(34px,3.1vw,50px)}
+.ps-zasto h2{color:#fff;text-align:center;position:relative}
+.ps-zasto .ps-sir{position:relative}
+.ps-livada{position:absolute;left:0;bottom:-1px;width:100%;display:block;pointer-events:none}
+.ps-livada.iza{height:clamp(230px,21vw,360px)}.ps-livada.ispred{height:clamp(60px,5.6vw,88px)}
+.ps-red{list-style:none;margin:clamp(72px,6vw,104px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3.2vw,56px)}
+.ps-kosnica{--boja:#eeb548;--sjena:#c98f2a;--bok:22px;position:relative;isolation:isolate;display:grid;grid-template-rows:auto auto 1fr auto}
+.ps-kosnica:nth-child(even){--boja:#9ccaf0;--sjena:#6ea6d6}
+.ps-kosnica>*{position:relative}
+/* desna, zasjenjena strana kao na nacrtanim košnicama */
+.ps-kosnica .krov,.ps-kosnica .gore,.ps-kosnica .dole{background:linear-gradient(90deg,var(--b) calc(100% - var(--bok)),var(--s) 0)}
+.ps-kosnica .krov{--b:#d5dcde;--s:#a4b0b5;z-index:2;height:38px;margin:0 -10px;border-radius:5px 5px 2px 2px;box-shadow:inset 0 7px #eef2f2,0 4px 0 #2c262126;transform-origin:0 100%;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.ps-kosnica .gore{--b:#fbf6ea;--s:#dcd1b8;display:grid;place-items:center;padding:30px 22px 22px 0}
+.ps-kosnica .gore::before,.ps-kosnica .leto::before{content:"";position:absolute;left:50%;translate:calc(-50% - 11px);width:74px;height:9px;top:11px;border-radius:5px;background:#2c2621}
+.ps-kosnica .dole{--b:var(--boja);--s:var(--sjena);padding:24px 40px 30px 20px;box-shadow:inset 0 4px #2c262126}
+.ps-kosnica .dole p{margin-top:9px}
+.ps-kosnica .leto{height:46px;margin:0 -6px;background:linear-gradient(#b98748,#b98748) 0 12px/100% 12px no-repeat,linear-gradient(#8d6433,#8d6433) 12% 24px/16px 30px no-repeat,linear-gradient(#8d6433,#8d6433) 86% 24px/16px 30px no-repeat,linear-gradient(90deg,var(--boja) calc(100% - var(--bok)),var(--sjena) 0) 6px 0/calc(100% - 12px) 12px no-repeat}
+.ps-kosnica .leto::before{top:3px;width:56%}
+.ps-kosnica .izleti-van{position:absolute;z-index:0;width:58px;top:6px;left:50%;transform:translate(-50%,10px);transition:transform .55s cubic-bezier(.4,0,.3,1)}
+.ps-kosnica:hover .krov,.ps-kosnica.igra .krov{transform:translateY(-16px) rotate(-5deg)}
+.ps-kosnica:hover .izleti-van,.ps-kosnica.igra .izleti-van{transform:translate(12%,-80px)}
+.ps-ikona{width:126px;height:126px;display:block;overflow:visible}
+.ps-ikona :is(.red,.izleti,.latica,.list,.srce,.njise,.puni,.pecat,.sunce,.rijeka,.val){transform-box:fill-box}
+.ps-ikona .izleti{opacity:0}
+
+/* ---------- Proizvodi ---------- */
+.ps-proizvodi{background:#fff}
+.ps-glava{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:18px 30px}
+.ps-polica{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,40px);margin-top:clamp(28px,3.4vw,52px)}
+.ps-proizvod{display:block;color:inherit;text-decoration:none;border-radius:16px}
+.ps-proizvod:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+.ps .ps-proizvod :is(h3,.ps-ime){font-size:28px;line-height:1.15;margin-top:20px}.ps-proizvod p{margin-top:7px;max-width:38ch}
+.ps-slika{display:block;width:100%;aspect-ratio:400/340;border-radius:16px;overflow:hidden}
+.ps-slika :is(.ps-cep,.ps-motiv,.ps-kap,.ps-puni,.ps-val,.ps-smola,.ps-curi,.ps-celija){transform-box:fill-box}
+.ps-slika .ps-cep{transform-origin:0 100%;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.ps-slika .ps-motiv{transform-origin:50% 100%;transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.ps-slika .ps-kap{opacity:0}
+:is(a,article,div):hover>.ps-slika .ps-cep{transform:translateY(-20px) rotate(-7deg)}
+:is(a,article,div):hover>.ps-slika .ps-cep.pipeta{transform:translateY(-34px)}
+:is(a,article,div):hover>.ps-slika .ps-motiv{transform:scale(1.05)}
+
+/* stranica Proizvodi */
+.ps-proizvodi .ps-polica.svi{margin-top:0;row-gap:clamp(40px,4.4vw,68px)}
+.ps-proizvod dl{margin:14px 0 0;display:grid;gap:8px;font-size:16px;max-width:44ch}.ps-proizvod dt{display:inline;font-weight:700}.ps-proizvod dd{display:inline;margin:0}
+
+/* ---------- animacije (klasu .igra dodaje igra.ts, --d je kašnjenje) ---------- */
+.ceka :is(.ps-ikona,.celija,.ps-puni,i,.seta){opacity:0}
+.ps-sace.igra :is(.celija,i){animation:ps-celija .7s calc(var(--d,0ms) + var(--k,0ms)) both cubic-bezier(.3,1.35,.5,1)}
+.ps-sace .pcela{--k:160ms}.ps-sace .godine{--k:280ms}.ps-sace .med{--k:400ms}.ps-sace i{--k:560ms}
+.igra .red{animation:ps-padni .42s calc(var(--d,0ms) + var(--i)*110ms) both cubic-bezier(.3,1.3,.5,1)}
+.igra .izleti{animation:ps-izleti 1.3s calc(var(--d,0ms) + .7s) both ease-in-out}
+.igra .latica{transform-origin:50% 100%;animation:ps-latica .5s calc(var(--d,0ms) + .3s + var(--i)*60ms) both cubic-bezier(.3,1.5,.5,1)}
+.igra .srce{transform-origin:50% 50%;animation:ps-latica .4s calc(var(--d,0ms) + .15s) both cubic-bezier(.3,1.5,.5,1)}
+.igra .list{transform-origin:100% 100%;animation:ps-latica .5s var(--d,0ms) both cubic-bezier(.3,1.4,.5,1)}.igra .list.desni{transform-origin:0 100%}
+.igra .njise{transform-origin:50% 100%;animation:ps-njisi 2.3s var(--d,0ms) ease-in-out}
+.igra .puni{animation:ps-puni 1.2s var(--d,0ms) both cubic-bezier(.3,.6,.3,1)}
+.igra .pecat{transform-origin:50% 50%;animation:ps-latica .45s calc(var(--d,0ms) + 1s) both cubic-bezier(.3,1.6,.5,1)}
+.ps-ikona .kvacica{stroke-dasharray:1}
+.igra .kvacica{animation:ps-crtaj .4s calc(var(--d,0ms) + 1.3s) both ease-out}
+.igra .sunce{animation:ps-izadji 1.3s var(--d,0ms) both cubic-bezier(.2,.8,.3,1)}
+.igra .rijeka{animation:ps-teci 2.3s var(--d,0ms) ease-in-out}
+.igra .ps-puni{animation:ps-puni 1.5s var(--d,0ms) both cubic-bezier(.3,.6,.3,1)}
+.igra .ps-val{animation:ps-val 2.3s var(--d,0ms) ease-out}.igra .val{animation:ps-val-ikona 2.3s var(--d,0ms) ease-out}
+.igra .ps-kap{animation:ps-kapni .8s calc(var(--d,0ms) + 1.3s) both ease-in}
+.igra .ps-smola{transform-origin:50% 0;animation:ps-curi 1.6s calc(var(--d,0ms) + .3s) both ease-out}
+.igra .ps-curi{transform-origin:50% 0;animation:ps-curi 1.6s calc(var(--d,0ms) + .5s) both ease-out}
+.igra .ps-celija{transform-origin:50% 50%;animation:ps-latica .45s both cubic-bezier(.3,1.4,.5,1)}
+@keyframes ps-krilo{from{transform:scaleY(1)}to{transform:scaleY(.55) rotate(-8deg)}}
+@keyframes ps-lebdi{0%,100%{transform:translate(0,0)}25%{transform:translate(14%,-18%)}50%{transform:translate(0,-34%)}75%{transform:translate(-14%,-12%)}}
+@keyframes ps-celija{from{opacity:0;transform:scale(.3)}}
+@keyframes ps-padni{from{opacity:0;transform:translateY(-26px)}}
+@keyframes ps-izleti{0%{opacity:0;transform:scale(.4)}20%{opacity:1;transform:none}75%{opacity:1;transform:translate(34px,-26px) rotate(-18deg)}100%{opacity:0;transform:translate(50px,-52px) rotate(-30deg)}}
+@keyframes ps-latica{from{opacity:0;transform:scale(0)}}
+@keyframes ps-njisi{0%,100%{transform:none}30%{transform:rotate(4deg)}60%{transform:rotate(-3deg)}82%{transform:rotate(1.5deg)}}
+@keyframes ps-puni{from{opacity:1;transform:translateY(104%)}to{opacity:1;transform:none}}
+@keyframes ps-val{from{transform:translateX(0)}to{transform:translateX(-80px)}}
+@keyframes ps-val-ikona{to{transform:translateX(-40px)}}
+@keyframes ps-crtaj{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes ps-izadji{from{transform:translateY(46px)}}
+@keyframes ps-teci{from{transform:translateX(0)}to{transform:translateX(0)}50%{transform:translateX(14px)}}
+@keyframes ps-kapni{0%{opacity:0;transform:scale(.3)}35%{opacity:1;transform:none}90%{opacity:1;transform:translateY(70px)}100%{opacity:0;transform:translateY(76px)}}
+@keyframes ps-curi{from{transform:scaleY(0)}}
+
+@media (max-width:1060px){.ps-red{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:112px;max-width:660px;margin-inline:auto}
+ /* gornji red stoji na svom komadu livade */
+ .ps-kosnica:nth-child(-n+2) .leto::after{content:"";position:absolute;z-index:-1;left:-3%;right:-3%;top:36px;height:30px;border-radius:50%/46% 46% 54% 54%;background:#7c9a35;box-shadow:inset 0 5px #93ad41,0 8px 0 -2px #6b4420}}
+@media (max-width:860px){
+ .ps-onama-red{grid-template-columns:minmax(0,1fr)}.ps-sace{max-width:480px}
+ .ps-sace .godine b{font-size:clamp(50px,15vw,84px)}
+ .ps-polica{grid-template-columns:minmax(0,1fr);max-width:520px;gap:34px}
+}
+@media (max-width:560px){
+ .ps-red{gap:108px 24px}.ps-kosnica .krov{margin:0 -6px}.ps-kosnica .leto{margin:0 -3px}.ps h3{font-size:19px}
+ .ps-kosnica .dole{padding:17px 24px 20px 12px;font-size:15px;line-height:1.45}
+ .ps-kosnica{--bok:13px}
+ .ps-kosnica .gore{padding:26px 13px 16px 0}.ps-ikona{width:88px;height:88px}
+ .ps-kosnica .gore::before,.ps-kosnica .leto::before{translate:calc(-50% - 7px);width:56px}
+}
+@media (prefers-reduced-motion:reduce){.ps *,.ps *::before,.ps-slika *{animation:none!important;transition:none!important}}
