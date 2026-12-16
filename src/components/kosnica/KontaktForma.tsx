@@ -157,7 +157,7 @@ export const KontaktForma = () => {
         <form onSubmit={onSubmit} aria-label="Pošaljite nam poruku">
           <div className="pk-papir">
             <Markica />
-            <p className="pk-dragi">Dragi pčelari,</p>
+            <p className="pk-dragi">Naručite med</p>
             <Polje oznaka="Ime i prezime" siroko>
               <input id="name" name="name" autoComplete="name" required />
             </Polje>
