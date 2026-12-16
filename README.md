@@ -1,73 +1,70 @@
-# Welcome to your Lovable project
+# Posavski Med
 
-## Project info
+Web stranica porodičnog pčelinjaka iz Broda, Bosna i Hercegovina. Predstavlja porodicu, proizvode i blog o
+pčelarstvu, a posjetioci mogu poslati poruku preko kontakt forme.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Tehnologije
 
-## How can I edit this code?
+- React, TypeScript i Vite
+- Tailwind CSS i shadcn/ui
+- React Router
+- Three.js za 3D košnicu na početnoj i pčelu koja prati posjetioca
+- Formspree za slanje poruka iz kontakt forme
 
-There are several ways of editing your application.
+## Pokretanje
 
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Potreban je [Node.js](https://nodejs.org) 20 ili noviji.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+git clone https://github.com/rija226/posavski-honey-haven.git
+cd posavski-honey-haven
+npm install
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Stranica je zatim dostupna na http://localhost:8080.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Kontakt forma
 
-**Use GitHub Codespaces**
+Kopiraj `.env.example` u `.env` i upiši ID forme s [formspree.io](https://formspree.io):
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+```sh
+VITE_FORMSPREE_ID=tvoj_id
+```
 
-## What technologies are used for this project?
+Bez ID-a stranica radi normalno, ali forma pri slanju javlja grešku.
 
-This project is built with:
+## Komande
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+| Komanda | Opis |
+|---|---|
+| `npm run dev` | Razvojni server |
+| `npm run build` | Produkcijska verzija u folderu `dist` |
+| `npm run preview` | Lokalni pregled produkcijske verzije |
+| `npm run lint` | Provjera koda |
+| `npm test` | Testovi |
 
-## How can I deploy this project?
+## Struktura
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+```
+src/
+  pages/               stranice: početna, o nama, proizvodi, blog, kontakt
+  components/kosnica/  zaglavlje, podnožje, sekcije, ilustracije i animacije
+  components/ui/       shadcn/ui komponente
+  assets/              slike
+public/                favicon i robots.txt
+```
 
-## Can I connect a custom domain to my Lovable project?
+Adresa, telefon, email i društvene mreže u podnožju upisuju se u `INFO` na vrhu datoteke
+`src/components/kosnica/Footer.tsx`. Prazna polja se ne prikazuju.
 
-Yes, you can!
+## Objava
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+Projekat je pripremljen za [Vercel](https://vercel.com):
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+1. Uvezi repozitorij kao novi projekat. Vercel sam prepoznaje Vite.
+2. U Environment Variables dodaj `VITE_FORMSPREE_ID`.
+3. Pokreni Deploy.
+
+Nakon toga svaki push na `main` objavljuje novu verziju. `vercel.json` sve adrese preusmjerava na `index.html`, da
+direktni linkovi poput `/o-nama` rade.
