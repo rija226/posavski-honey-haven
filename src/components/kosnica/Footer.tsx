@@ -1,16 +1,7 @@
 import { Link } from "react-router-dom";
 import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import Livada from "./Livada";
-
-/** Popuni šta imaš. Prazna polja se ne prikazuju na sajtu. */
-const INFO = {
-  aplikacija: "", // link na Google Play ili na stranicu aplikacije
-  adresa: "Brod, Bosna i Hercegovina",
-  telefon: "", // npr. "+387 ..."
-  email: "",
-  facebook: "",
-  instagram: "",
-};
+import { INFO } from "./podaci";
 
 const linkovi = [
   { label: "Početna", to: "/" },

@@ -55,8 +55,8 @@ src/
 public/                favicon i robots.txt
 ```
 
-Adresa, telefon, email i društvene mreže u podnožju upisuju se u `INFO` na vrhu datoteke
-`src/components/kosnica/Footer.tsx`. Prazna polja se ne prikazuju.
+Adresa, telefon, email, radno vrijeme i društvene mreže upisuju se na jednom mjestu, u `INFO` u datoteci
+`src/components/kosnica/podaci.ts`. Prazna polja se ne prikazuju, osim što na putokazu za telefon i email piše "Uskoro".
 
 ## Objava
 
