@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Baner from "@/components/kosnica/Baner";
 import Kosnica from "@/components/kosnica/Kosnica";
 import PcelaVodic from "@/components/kosnica/PcelaVodic";
@@ -40,6 +40,22 @@ const galleryImages = [heroImage, heroAbout, heroProducts, heroImage, heroAbout,
 
 const Gallery = () => {
   const [lightbox, setLightbox] = useState<number | null>(null);
+  const pritisnuto = useRef<EventTarget | null>(null);
+  const otvoreno = lightbox !== null;
+  const listaj = (d: number) => setLightbox((i) => (i === null ? i : (i + d + galleryImages.length) % galleryImages.length));
+
+  useEffect(() => {
+    if (!otvoreno) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") listaj(1);
+      if (e.key === "ArrowLeft") listaj(-1);
+      if (e.key === "Escape") setLightbox(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [otvoreno]);
+
+  const strelica = "absolute top-1/2 z-10 flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80";
 
   return (
     <section className="py-20 md:py-28 bg-cream">
@@ -65,7 +81,9 @@ const Gallery = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
-            onClick={() => setLightbox(null)}
+            // Povlačenje slike koje završi iznad pozadine ne smije zatvoriti galeriju
+            onPointerDown={(e) => { pritisnuto.current = e.target; }}
+            onClick={(e) => pritisnuto.current === e.currentTarget && setLightbox(null)}
           >
             <button
               onClick={() => setLightbox(null)}
@@ -75,24 +93,28 @@ const Gallery = () => {
               <X size={32} />
             </button>
             <button
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-4xl font-light px-3 py-2"
-              onClick={(e) => { e.stopPropagation(); setLightbox((prev) => (prev! > 0 ? prev! - 1 : galleryImages.length - 1)); }}
+              className={`${strelica} left-3`}
+              onClick={(e) => { e.stopPropagation(); listaj(-1); }}
               aria-label="Prethodna"
             >
-              ‹
+              <ChevronLeft size={28} />
             </button>
-            <img
+            <motion.img
               src={galleryImages[lightbox]}
               alt={`Galerija ${lightbox + 1}`}
               className="max-h-[85vh] max-w-[90vw] object-contain rounded-lg"
               onClick={(e) => e.stopPropagation()}
+              drag="x"
+              dragConstraints={{ left: 0, right: 0 }}
+              dragElastic={1}
+              onDragEnd={(_, { offset }) => Math.abs(offset.x) > 50 && listaj(offset.x < 0 ? 1 : -1)}
             />
             <button
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/70 hover:text-white text-4xl font-light px-3 py-2"
-              onClick={(e) => { e.stopPropagation(); setLightbox((prev) => (prev! < galleryImages.length - 1 ? prev! + 1 : 0)); }}
+              className={`${strelica} right-3`}
+              onClick={(e) => { e.stopPropagation(); listaj(1); }}
               aria-label="Sljedeća"
             >
-              ›
+              <ChevronRight size={28} />
             </button>
           </motion.div>
         )}
