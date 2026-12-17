@@ -38,19 +38,19 @@ const blade=(w,l,a)=>{const g=new THREE.CircleGeometry(1,24);g.rotateZ(Math.PI);
 const wings=[-1,1].map(s=>{const flap=new THREE.Group(),sweep=new THREE.Group();flap.position.set(s*.09,.15,.15);flap.add(sweep);sweep.add(new THREE.Mesh(blade(.115,.34,0),mW));const b=new THREE.Mesh(blade(.085,.23,-s*.42),mW);b.position.z=-.012;sweep.add(b);roll.add(flap);return{s,flap,sweep}});
 
 /* ---------- putanja u koordinatama dokumenta ---------- */
-let path=[],len=0,yMax=[],w=1,h=1,y0=0,endY=0,size=1,gut=40;
+let path=[],len=0,yMax=[],w=1,h=1,y0=0,endY=0,size=1,gut=40,wide=true;
 const page=r=>({l:r.left+scrollX,t:r.top+scrollY,r:r.right+scrollX,b:r.bottom+scrollY,w:r.width,h:r.height});
 const R4=e=>page(e.getBoundingClientRect());
 function build(){
   w=document.documentElement.clientWidth;h=innerHeight;
-  const wide=w>=820,list=sections.filter(s=>s.offsetHeight>0);
+  wide=w>=820;const list=sections.filter(s=>s.offsetHeight>0);
   let edge=w;for(const s of list)for(const e of s.querySelectorAll('h2,p,img,form,article')){const r=e.getBoundingClientRect();if(r.width>40)edge=Math.min(edge,r.left)}
-  gut=clamp(edge,12,260);size=wide?clamp(gut/92,.62,1):.5;
-  const X=side=>side>0?w-(wide?Math.min(gut*.52,120):15):(wide?Math.min(gut*.52,120):15);
+  gut=clamp(edge,12,260);size=wide?clamp(gut/92,.62,1):.42;
+  const M=wide?Math.min(gut*.52,120):30,X=side=>side>0?w-M:M;
   const st=R4(story),bar=steps?R4(steps):null,pts=[];
   y0=st.b-24;const barR=steps?w-parseFloat(getComputedStyle(steps).paddingRight):w-40;pts.push([barR,y0]);
   /* E = mjesto uz desni rub elementa gdje pčela zastane */
-  const spot=q=>[q.r+30*size,q.t+q.h/2-3];
+  const spot=q=>[wide?q.r+30*size:Math.min(q.r+30*size,w-30),q.t+q.h/2-3];
   let side=1,prev=null; /* prev: sekcija u kojoj je pčela stala kod elementa, ne uz rub */
   list.forEach((s,i)=>{
     const q=R4(s),own=stops.filter(e=>s.contains(e)),last=i==list.length-1,nx=list[i+1];
@@ -62,7 +62,7 @@ function build(){
       prev={x:E[0],y:E[1]};
       if(last&&end&&end!==e){const f=R4(end),F=spot(f),b=blok?R4(blok).b:E[1]+90;
         if(wide)pts.push([E[0]+70,Math.min(b-16,E[1]+64)],[w*.5,b+24],[X(1)-60,b+52],[X(1),b+130]);
-        pts.push([X(1),F[1]-70],[Math.min(F[0],w-16),F[1]])}
+        pts.push([X(1),F[1]-70],[Math.min(F[0],w-(wide?16:30)),F[1]])}
       return}
     if(i&&wide&&!prev)side=-side;prev=null;
     if(q.h<360)pts.push([X(side),q.t+q.h/2]);else pts.push([X(side),q.t+90],[X(side)+(wide?side*-10:0),q.t+q.h*.36],[X(side)+(wide?side*8:3),q.t+q.h*.64],[X(side),q.b-120]);
@@ -113,6 +113,7 @@ function frame(now){
   else if(k=='bar'){if(Math.abs(vx)>6)dir=vx>0?-Math.PI/2:Math.PI/2}
   else if(k=='away')dir=Math.atan2(-vx,-vy);else if(b?.look!==undefined)dir=b.look;
   if(dir===null&&k=='start')dir=1.1+.25*Math.sin(T*.9);
+  if(!wide&&k=='path')dir=1.25;
   let turn=0;if(dir!==null){turn=((dir-ang+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;ang+=turn*(1-Math.exp(-dt*8))}
   bank+=(clamp(turn,-1,1)*.7-bank)*(1-Math.exp(-dt*6));fly+=(air-fly)*(1-Math.exp(-dt*7));
   const hx=fly*(5*Math.sin(T*2.1)+3*Math.sin(T*3.7)),hy=fly*(6*Math.sin(T*2.7+1)),Z=size*mix(.62,1,k=='bar'?fly:Math.max(fly,.55));
